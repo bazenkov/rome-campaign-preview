@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Распад Римской империи · Макет карты</title>
+  <link rel="stylesheet" href="mockup.css">
+  <!-- swatch styles: start -->
+<style>
+  .neutral { --province-fill: #dec08a; }
+  .arbogast { --province-fill: #8d3931; --hatch-color: #cf957e; --hatch-angle: 45deg; }
+  .stilicho { --province-fill: #3d665b; --hatch-color: #9ab19a; --hatch-angle: -45deg; }
+  .swatch, .case-token { --hatch-gap: 5.30286px; --hatch-period: 6.4px; }
+</style>
+<!-- swatch styles: end -->
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame"><span>Art of Tactics</span><a href="#cases">Проверочные провинции</a></div>
+  </header>
+  <main class="frame">
+    <header class="intro">
+      <p class="eyebrow">Кампания по позднему Риму</p>
+      <h1>Распад Римской империи</h1>
+    </header>
+
+    <div class="layout">
+      <figure class="atlas">
+        <fieldset class="map-language">
+          <legend class="visually-hidden">Язык надписей на карте</legend>
+          <div class="atlas-header">
+            <h2>Игровое поле</h2>
+            <div class="languages">
+              <label><input type="radio" name="map-language" value="ru" checked><span>Русский</span></label>
+              <label><input type="radio" name="map-language" value="la"><span lang="la">Latine</span></label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="map-frames">
+          <legend class="visually-hidden">Вариант кадра для согласования</legend>
+          <div class="frame-controls">
+            <!-- frame options: start -->
+<label><input type="radio" name="map-frame" value="current" checked><span>Текущий</span></label>
+<label><input type="radio" name="map-frame" value="crop"><span>Обрезка</span></label>
+<label><input type="radio" name="map-frame" value="compact"><span>Уплотнение</span></label>
+<!-- frame options: end -->
+          </div>
+        </fieldset>
+        <div class="map-plate">
+          <!-- frame images: start -->
+<img class="map view-current map-ru" src="review-map.svg" width="3500" height="2275" alt="Текущий кадр. Карта 27 игровых провинций.">
+<img class="map view-current map-la" src="review-map.svg#latine" width="3500" height="2275" alt="Текущий кадр. Карта 27 игровых провинций с латинскими надписями.">
+<img class="map view-crop map-ru" src="review-map-crop.svg" width="2961" height="2140" alt="Простая обрезка. Карта 27 игровых провинций.">
+<img class="map view-crop map-la" src="review-map-crop.svg#latine" width="2961" height="2140" alt="Простая обрезка. Карта 27 игровых провинций с латинскими надписями.">
+<img class="map view-compact map-ru" src="review-map-compact.svg" width="2888" height="1817" alt="Уплотнённый кадр. Карта 27 игровых провинций.">
+<img class="map view-compact map-la" src="review-map-compact.svg#latine" width="2888" height="1817" alt="Уплотнённый кадр. Карта 27 игровых провинций с латинскими надписями.">
+<!-- frame images: end -->
+        </div>
+        <div class="frame-metrics">
+          <!-- frame metrics: start -->
+<p class="frame-metric view-current">Текущий кадр · 1,54:1 · Игровое поле 23,1%</p>
+<p class="frame-metric view-crop">Простая обрезка · 1,38:1 · Игровое поле 29,0%</p>
+<p class="frame-metric view-compact">Уплотнённый кадр · 1,59:1 · Игровое поле 36,7%</p>
+<!-- frame metrics: end -->
+        </div>
+        <figcaption class="atlas-credit">
+          <a class="index-link" href="#province-names">Номера и названия провинций</a>
+          <span>Графическая основа и контуры</span>
+          <span><a href="https://commons.wikimedia.org/wiki/File:Roman_Empire.svg">Карта Олли Бая</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+          <span>Адаптация для кампании: игровые границы, цвета, двуязычные подписи и три варианта кадра.</span>
+        </figcaption>
+      </figure>
+
+      <aside class="panels" aria-label="Текущий ход и условные обозначения">
+        <section class="panel">
+          <h2>Пример хода</h2>
+          <p class="muted note">Имена игроков условные</p>
+          <ul class="players">
+            <!-- scenario players: start -->
+<li><span class="swatch arbogast" aria-hidden="true"></span><div><h3>Арбогаст</h3><span>Игрок Алексей</span></div></li>
+<li><span class="swatch stilicho" aria-hidden="true"></span><div><h3>Стилихон</h3><span>Игрок Мария</span></div></li>
+<!-- scenario players: end -->
+          </ul>
+        </section>
+
+        <section class="panel legend">
+          <h2>Легенда</h2>
+          <h3>Принадлежность</h3>
+          <ul>
+            <!-- scenario owners: start -->
+<li><span class="swatch neutral" aria-hidden="true"></span>Нейтральная</li>
+<li><span class="swatch arbogast" aria-hidden="true"></span>Арбогаст</li>
+<li><span class="swatch stilicho" aria-hidden="true"></span>Стилихон</li>
+<!-- scenario owners: end -->
+          </ul>
+          <h3>Состояние</h3>
+          <ul>
+            <!-- scenario states: start -->
+<li><span class="state intact" aria-hidden="true"></span>Неразорённая</li>
+<li><span class="state ravaged" aria-hidden="true"></span>Разорённая</li>
+<!-- scenario states: end -->
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <h2 id="cases-title">Проверочные провинции</h2>
+      <ul class="case-list">
+        <!-- scenario examples: start -->
+<li data-province="09" data-owner="neutral" data-state="intact"><span class="case-token neutral"><b>09</b><i class="state intact" aria-hidden="true"></i></span><div><h3><span class="case-ru">Южная Испания</span><span class="case-la" lang="la">Hispania Meridionalis</span></h3><p>Нейтральная · Неразорённая</p></div></li>
+<li data-province="10" data-owner="neutral" data-state="ravaged"><span class="case-token neutral"><b>10</b><i class="state ravaged" aria-hidden="true"></i></span><div><h3><span class="case-ru">Северная и Восточная Испания</span><span class="case-la" lang="la">Hispania Septentrionalis et Orientalis</span></h3><p>Нейтральная · Разорённая</p></div></li>
+<li data-province="03" data-owner="arbogast" data-state="intact"><span class="case-token arbogast"><b>03</b><i class="state intact" aria-hidden="true"></i></span><div><h3><span class="case-ru">Белгика</span><span class="case-la" lang="la">Belgica</span></h3><p>Арбогаст · Неразорённая</p></div></li>
+<li data-province="04" data-owner="arbogast" data-state="ravaged"><span class="case-token arbogast"><b>04</b><i class="state ravaged" aria-hidden="true"></i></span><div><h3><span class="case-ru">Германия</span><span class="case-la" lang="la">Germania</span></h3><p>Арбогаст · Разорённая</p></div></li>
+<li data-province="17" data-owner="stilicho" data-state="intact"><span class="case-token stilicho"><b>17</b><i class="state intact" aria-hidden="true"></i></span><div><h3><span class="case-ru">Проконсульская Африка</span><span class="case-la" lang="la">Africa Proconsularis</span></h3><p>Стилихон · Неразорённая</p></div></li>
+<li data-province="18" data-owner="stilicho" data-state="ravaged"><span class="case-token stilicho"><b>18</b><i class="state ravaged" aria-hidden="true"></i></span><div><h3><span class="case-ru">Нумидия и Мавретания</span><span class="case-la" lang="la">Numidia et Mauretania</span></h3><p>Стилихон · Разорённая</p></div></li>
+<!-- scenario examples: end -->
+      </ul>
+    </section>
+    <details class="province-index">
+      <summary>Указатель всех провинций</summary>
+      <ol id="province-names">
+        <!-- province index: start -->
+<li data-province-id="province-01"><span class="index-ru">Южная Британия</span><span class="index-la" lang="la">Britannia Meridionalis</span></li>
+<li data-province-id="province-02"><span class="index-ru">Северная Британия</span><span class="index-la" lang="la">Britannia Septentrionalis</span></li>
+<li data-province-id="province-03"><span class="index-ru">Белгика</span><span class="index-la" lang="la">Belgica</span></li>
+<li data-province-id="province-04"><span class="index-ru">Германия</span><span class="index-la" lang="la">Germania</span></li>
+<li data-province-id="province-05"><span class="index-ru">Лугдунская Галлия</span><span class="index-la" lang="la">Gallia Lugdunensis</span></li>
+<li data-province-id="province-06"><span class="index-ru">Приальпийская Галлия</span><span class="index-la" lang="la">Gallia Subalpina</span></li>
+<li data-province-id="province-07"><span class="index-ru">Нарбонская Галлия</span><span class="index-la" lang="la">Gallia Narbonensis</span></li>
+<li data-province-id="province-08"><span class="index-ru">Аквитания</span><span class="index-la" lang="la">Aquitania</span></li>
+<li data-province-id="province-09"><span class="index-ru">Южная Испания</span><span class="index-la" lang="la">Hispania Meridionalis</span></li>
+<li data-province-id="province-10"><span class="index-ru">Северная и Восточная Испания</span><span class="index-la" lang="la">Hispania Septentrionalis et Orientalis</span></li>
+<li data-province-id="province-11"><span class="index-ru">Тингитана</span><span class="index-la" lang="la">Tingitana</span></li>
+<li data-province-id="province-12"><span class="index-ru">Северная Италия</span><span class="index-la" lang="la">Italia Septentrionalis</span></li>
+<li data-province-id="province-13"><span class="index-ru">Альпийская Италия</span><span class="index-la" lang="la">Italia Alpina</span></li>
+<li data-province-id="province-14"><span class="index-ru">Центральная Италия</span><span class="index-la" lang="la">Italia Centralis</span></li>
+<li data-province-id="province-15"><span class="index-ru">Южная Италия</span><span class="index-la" lang="la">Italia Meridionalis</span></li>
+<li data-province-id="province-16"><span class="index-ru">Островная Италия</span><span class="index-la" lang="la">Italia Insularis</span></li>
+<li data-province-id="province-17"><span class="index-ru">Проконсульская Африка</span><span class="index-la" lang="la">Africa Proconsularis</span></li>
+<li data-province-id="province-18"><span class="index-ru">Нумидия и Мавретания</span><span class="index-la" lang="la">Numidia et Mauretania</span></li>
+<li data-province-id="province-19"><span class="index-ru">Триполитания</span><span class="index-la" lang="la">Tripolitana</span></li>
+<li data-province-id="province-20"><span class="index-ru">Паннония и Норик</span><span class="index-la" lang="la">Pannonia et Noricum</span></li>
+<li data-province-id="province-21"><span class="index-ru">Далмация и Савия</span><span class="index-la" lang="la">Dalmatia et Savia</span></li>
+<li data-province-id="province-22"><span class="index-ru">Македония и Эпир</span><span class="index-la" lang="la">Macedonia et Epirus</span></li>
+<li data-province-id="province-23"><span class="index-ru">Ахайя и Крит</span><span class="index-la" lang="la">Achaia et Creta</span></li>
+<li data-province-id="province-24"><span class="index-ru">Дакия и Мёзия</span><span class="index-la" lang="la">Dacia et Moesia</span></li>
+<li data-province-id="province-25"><span class="index-ru">Дардания и Превалитана</span><span class="index-la" lang="la">Dardania et Praevalitana</span></li>
+<li data-province-id="province-26"><span class="index-ru">Фракия</span><span class="index-la" lang="la">Thracia</span></li>
+<li data-province-id="province-27"><span class="index-ru">Нижний Дунай</span><span class="index-la" lang="la">Danuvius Inferior</span></li>
+<!-- province index: end -->
+      </ol>
+    </details>
+  </main>
+</body>
+</html>
