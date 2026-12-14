@@ -42,8 +42,7 @@ h3 { font-size: 1rem; line-height: 1.25; }
 .map { width: 100%; height: auto; background: #d3cfb4; }
 .map, .case-la, .index-la, .frame-metric { display: none; }
 .atlas:has(input[value="current"]:checked) .view-current,
-.atlas:has(input[value="crop"]:checked) .view-crop,
-.atlas:has(input[value="compact"]:checked) .view-compact { display: block; }
+.atlas:has(input[value="rotation"]:checked) .view-rotation { display: block; }
 .atlas:has(input[value="ru"]:checked) .map-la,
 .atlas:has(input[value="la"]:checked) .map-ru,
 main:has(input[value="la"]:checked) :is(.case-ru, .index-ru) { display: none; }
