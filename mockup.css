@@ -18,6 +18,7 @@ a:focus-visible, summary:focus-visible, label:has(input:focus-visible) span { ou
 .masthead { color: var(--seal); border-bottom: 1px solid var(--line); }
 .masthead .frame { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 47px; font-size: .88rem; }
 .masthead span { font-weight: 700; }
+.masthead nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
 .intro { padding: clamp(20px, 3.8vw, 46px) 0 24px; }
 .eyebrow { margin: 0 0 5px; color: var(--seal); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 h1, h2, h3, p { margin: 0; }
