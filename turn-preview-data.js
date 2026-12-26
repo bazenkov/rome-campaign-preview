@@ -116,7 +116,7 @@ const turnPreviewData = {
     }
   },
   "battle": {
-    "date": null,
+    "date": "2026-12-12",
     "province": 6,
     "winner": "b",
     "ravagedProvinces": [
@@ -138,6 +138,13 @@ const turnPreviewData = {
             "name": "Саксы",
             "thousands": 6
           }
+        ],
+        "losses": [
+          {
+            "label": "Общие потери",
+            "amount": 13000,
+            "unit": "чел."
+          }
         ]
       },
       "b": {
@@ -156,6 +163,13 @@ const turnPreviewData = {
             "name": "комит Евгений",
             "fate": "survived"
           }
+        ],
+        "losses": [
+          {
+            "label": "Общие потери",
+            "amount": 13000,
+            "unit": "чел."
+          }
         ]
       }
     }
@@ -172,7 +186,7 @@ const turnPreviewData = {
         "battleHistory": [
           {
             "turn": 1,
-            "date": null,
+            "date": "2026-12-12",
             "province": 6,
             "opponentName": "Феодосий I",
             "opponentPeople": null,
@@ -196,7 +210,7 @@ const turnPreviewData = {
         "battleHistory": [
           {
             "turn": 1,
-            "date": null,
+            "date": "2026-12-12",
             "province": 6,
             "opponentName": "Магн Максим",
             "opponentPeople": null,
@@ -499,7 +513,7 @@ const turnPreviewData = {
         }
       ],
       "battle": {
-        "date": null,
+        "date": "2026-12-12",
         "province": 6,
         "winner": "b",
         "ravagedProvinces": [
@@ -522,6 +536,13 @@ const turnPreviewData = {
                 "thousands": 6
               }
             ],
+            "losses": [
+              {
+                "label": "Общие потери",
+                "amount": 13000,
+                "unit": "чел."
+              }
+            ],
             "kind": "roman",
             "playerId": "player-a"
           },
@@ -540,6 +561,13 @@ const turnPreviewData = {
               {
                 "name": "комит Евгений",
                 "fate": "survived"
+              }
+            ],
+            "losses": [
+              {
+                "label": "Общие потери",
+                "amount": 13000,
+                "unit": "чел."
               }
             ],
             "kind": "roman",
