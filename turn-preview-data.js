@@ -142,8 +142,8 @@ const turnPreviewData = {
         "losses": [
           {
             "label": "Общие потери",
-            "amount": 13000,
-            "unit": "чел."
+            "amount": 13,
+            "unit": "тыс. чел."
           }
         ]
       },
@@ -167,8 +167,8 @@ const turnPreviewData = {
         "losses": [
           {
             "label": "Общие потери",
-            "amount": 13000,
-            "unit": "чел."
+            "amount": 13,
+            "unit": "тыс. чел."
           }
         ]
       }
@@ -539,8 +539,8 @@ const turnPreviewData = {
             "losses": [
               {
                 "label": "Общие потери",
-                "amount": 13000,
-                "unit": "чел."
+                "amount": 13,
+                "unit": "тыс. чел."
               }
             ],
             "kind": "roman",
@@ -566,8 +566,8 @@ const turnPreviewData = {
             "losses": [
               {
                 "label": "Общие потери",
-                "amount": 13000,
-                "unit": "чел."
+                "amount": 13,
+                "unit": "тыс. чел."
               }
             ],
             "kind": "roman",

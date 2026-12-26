@@ -134,7 +134,8 @@ function renderBattlePanel() {
   lossPanel.replaceChildren();
   if (!battleData) return;
 
-  const numberFormat = new Intl.NumberFormat("ru");
+  const numberFormat = new Intl.NumberFormat("ru", { maximumFractionDigits: 0 });
+  const formatPeople = (thousands) => `${numberFormat.format(thousands * 1000)} чел.`;
   const winner = battleData.winner;
   document.querySelector("[data-winner]").textContent =
     winner ? `Победитель — ${battleData.sides[winner].character.name}` : "Победитель не указан";
@@ -161,7 +162,7 @@ function renderBattlePanel() {
           : fateNames[character.fate] ?? "Судьба не указана";
 
     const forceList = side.querySelector("[data-forces]");
-    for (const { name, thousands } of forces) addDetail(forceList, name, numberFormat.format(thousands));
+    for (const { name, thousands } of forces) addDetail(forceList, name, formatPeople(thousands));
     const commanderList = side.querySelector("[data-commanders]");
     side.querySelector("[data-commanders-group]").hidden = otherCommanders.length === 0;
     for (const { name, fate } of otherCommanders) addDetail(commanderList, name, fate === "survived" ? "Жив" : fateNames[fate]);
@@ -175,7 +176,7 @@ function renderBattlePanel() {
     if (losses.length) {
       const lossList = document.createElement("dl");
       lossList.className = "battle-data";
-      for (const { label, amount, unit } of losses) addDetail(lossList, label, `${numberFormat.format(amount)} ${unit}`);
+      for (const { label, amount } of losses) addDetail(lossList, label, formatPeople(amount));
       lossGroup.append(lossList);
     } else {
       const empty = document.createElement("p");
