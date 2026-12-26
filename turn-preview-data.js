@@ -116,6 +116,7 @@ const turnPreviewData = {
     }
   },
   "battle": {
+    "date": null,
     "province": 6,
     "winner": "b",
     "ravagedProvinces": [
@@ -168,6 +169,17 @@ const turnPreviewData = {
         "playerId": "player-a",
         "playerName": "Игорь Стрекалов",
         "status": "active",
+        "battleHistory": [
+          {
+            "turn": 1,
+            "date": null,
+            "province": 6,
+            "opponentName": "Феодосий I",
+            "opponentPeople": null,
+            "won": false,
+            "fate": "fled"
+          }
+        ],
         "battles": 1,
         "victories": 0,
         "points": 0,
@@ -181,6 +193,17 @@ const turnPreviewData = {
         "playerId": "player-b",
         "playerName": "Алексей Кулаков",
         "status": "active",
+        "battleHistory": [
+          {
+            "turn": 1,
+            "date": null,
+            "province": 6,
+            "opponentName": "Магн Максим",
+            "opponentPeople": null,
+            "won": true,
+            "fate": "survived"
+          }
+        ],
         "battles": 1,
         "victories": 1,
         "points": 1,
@@ -194,6 +217,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -207,6 +231,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -220,6 +245,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -233,6 +259,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -246,6 +273,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -259,6 +287,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -272,6 +301,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -285,6 +315,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -298,6 +329,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -311,6 +343,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -324,6 +357,7 @@ const turnPreviewData = {
         "playerId": null,
         "playerName": "",
         "status": "not-entered",
+        "battleHistory": [],
         "battles": 0,
         "victories": 0,
         "points": 0,
@@ -465,6 +499,7 @@ const turnPreviewData = {
         }
       ],
       "battle": {
+        "date": null,
         "province": 6,
         "winner": "b",
         "ravagedProvinces": [

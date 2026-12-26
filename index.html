@@ -38,6 +38,24 @@
       <path id="preview-laurel-branch" d="M4 8C1 7 0 5 1 3 4 3 5 5 4 8Zm0 3c-3 0-4-2-4-4 3 0 4 1 4 4Zm2 5c-3 0-5-1-5-3 3-1 4 0 5 3Zm3 3c-3 1-5 0-6-2 2-1 4 0 6 2ZM5 9c0-3 1-4 3-5 1 3-1 4-3 5Zm1 5c-1-3 0-4 2-5 1 2 0 4-2 5Zm3 4c-2-2-1-4 0-6 2 2 2 4 0 6Z" fill="currentColor"/>
       <use href="#preview-laurel-branch" transform="translate(24 0) scale(-1 1)"/>
     </symbol>
+    <symbol id="preview-broken-sword" viewBox="0 0 24 24">
+      <g transform="translate(12 12) rotate(135)" stroke="#38271d" stroke-width="1.15" stroke-linejoin="round">
+        <path d="M-2.1 3V-1.5l1.5.8 1.2-1.7 1.5.8V3Z" fill="#d5c7ac"/>
+        <path d="M-2.1-5.6l1.5.8 1.2-1.7 1.5.8v-3L0-12l-2.1 3.3Z" fill="#d5c7ac"/>
+        <path d="M-4.2 3h8.4v2h-3v5h1.4v1.4h-5.2V10h1.4V5h-3Z" fill="#9d593c"/>
+      </g>
+    </symbol>
+    <symbol id="preview-laurel-cross" viewBox="0 0 24 24">
+      <use href="#preview-laurel" x="0" y="3.5" width="17" height="17"/>
+      <path d="M20.5 7v10M18 10.5h5" fill="none" stroke="#673d32" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="preview-battle-pending" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="preview-battle-unavailable" viewBox="0 0 24 24">
+      <use href="#preview-battle-pending"/>
+      <path d="M6.3 6.3 17.7 17.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
   <header class="masthead">
@@ -168,7 +186,6 @@
                 <th scope="col">Игрок</th>
                 <th scope="col">Статус</th>
                 <th scope="col">Битвы</th>
-                <th scope="col">Победы</th>
                 <th scope="col">Очки</th>
                 <th scope="col">Бонусные очки</th>
                 <th scope="col">Всего очков</th>
@@ -177,6 +194,7 @@
             <tbody data-character-results></tbody>
           </table>
         </div>
+        <ul class="battle-legend" data-battle-legend aria-label="Обозначения значков битв"></ul>
         <p class="results-empty" data-characters-empty hidden>Нет сведений о результатах персонажей.</p>
       </section>
       <section class="results-group" aria-labelledby="barbarian-leaders-title">
@@ -209,6 +227,10 @@
       <span>Картографическая основа <a href="https://commons.wikimedia.org/wiki/File:Roman_Empire.svg">Олли Бая</a> · адаптация <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
     </footer>
   </main>
+  <div id="character-battle-tooltip" class="character-battle-tooltip" role="tooltip" hidden>
+    <strong data-battle-tooltip-title></strong>
+    <dl data-battle-tooltip-details></dl>
+  </div>
   <template id="battle-side-template">
     <section class="battle-side">
       <header class="side-heading">

@@ -194,6 +194,167 @@ const statusNames = {
   "not-entered": "Ещё не вступил в кампанию",
 };
 
+const characterBattleOutcomes = {
+  "won-survived": { icon: "laurel", label: "Победа, персонаж выжил" },
+  "lost-survived": { icon: "broken-sword", label: "Поражение, персонаж выжил" },
+  "lost-killed": { icon: "skull", label: "Поражение, персонаж погиб" },
+  "won-killed": { icon: "laurel-cross", label: "Победа, персонаж погиб" },
+  pending: { icon: "battle-pending", label: "Битва ещё не сыграна" },
+  unavailable: { icon: "battle-unavailable", label: "Битва не состоится из-за гибели персонажа" },
+};
+const characterBattleFateNames = {
+  survived: "Выжил",
+  killed: "Погиб",
+  fled: "Выжил (бежал с поля боя)",
+  "captured-executed": "Погиб (казнён после пленения)",
+};
+const provinceNames = new Map(turnPreviewMap.provinces.map(({ id, name }) => [id, name]));
+const characterBattleTooltip = document.querySelector("#character-battle-tooltip");
+let activeCharacterBattle = null;
+
+function characterBattleOutcome(character, battle) {
+  if (!battle) return character.status === "killed" ? "unavailable" : "pending";
+  const died = ["killed", "captured-executed"].includes(battle.fate);
+  return `${battle.won ? "won" : "lost"}-${died ? "killed" : "survived"}`;
+}
+
+function characterBattleIcon(outcome) {
+  const icon = svgElement("svg", {
+    class: `character-battle-icon ${outcome}`, viewBox: "0 0 24 24", "aria-hidden": "true",
+  });
+  icon.append(svgElement("use", { href: `#preview-${characterBattleOutcomes[outcome].icon}` }));
+  return icon;
+}
+
+function renderCharacterBattleLegend() {
+  const legend = document.querySelector("[data-battle-legend]");
+  for (const [outcome, { label }] of Object.entries(characterBattleOutcomes)) {
+    const item = document.createElement("li");
+    item.append(characterBattleIcon(outcome), label);
+    legend.append(item);
+  }
+}
+
+function hideCharacterBattleTooltip() {
+  if (!activeCharacterBattle) return;
+  activeCharacterBattle.button.removeAttribute("aria-describedby");
+  activeCharacterBattle = null;
+  characterBattleTooltip.hidden = true;
+}
+
+function positionCharacterBattleTooltip() {
+  const anchor = activeCharacterBattle.button.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const width = characterBattleTooltip.offsetWidth;
+  const height = characterBattleTooltip.offsetHeight;
+  const margin = 8;
+  const x = Math.max(margin, Math.min(anchor.left + (anchor.width - width) / 2, viewportWidth - width - margin));
+  const below = anchor.bottom + margin;
+  const above = anchor.top - height - margin;
+  const y = Math.max(margin, Math.min(below + height <= viewportHeight - margin ? below : above,
+    viewportHeight - height - margin));
+  Object.assign(characterBattleTooltip.style, { left: `${x}px`, top: `${y}px` });
+}
+
+function showCharacterBattleTooltip(entry) {
+  if (activeCharacterBattle?.button !== entry.button) hideCharacterBattleTooltip();
+  activeCharacterBattle = entry;
+  const { button, battle, personalBattle, outcome } = entry;
+  const title = characterBattleTooltip.querySelector("[data-battle-tooltip-title]");
+  const details = characterBattleTooltip.querySelector("[data-battle-tooltip-details]");
+  details.replaceChildren();
+  title.textContent = battle ? `Битва ${personalBattle} · Ход ${battle.turn}` : characterBattleOutcomes[outcome].label;
+  if (battle) {
+    const language = map.dataset.language;
+    const opponent = battle.opponentPeople ? `${battle.opponentName} (${battle.opponentPeople})` : battle.opponentName;
+    addDetail(details, "Дата", battle.date ? battle.date.split("-").reverse().join(".") : "Дата игры неизвестна");
+    addDetail(details, "Противник", opponent);
+    addDetail(details, "Провинция", provinceNames.get(provinceId(battle.province))[language]);
+    addDetail(details, "Результат", battle.won ? "Победа" : "Поражение");
+    addDetail(details, "Судьба", characterBattleFateNames[battle.fate]);
+  }
+  characterBattleTooltip.hidden = false;
+  positionCharacterBattleTooltip();
+  button.setAttribute("aria-describedby", characterBattleTooltip.id);
+}
+
+function createCharacterBattleButton(character, battle, personalBattle) {
+  const outcome = characterBattleOutcome(character, battle);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "character-battle";
+  button.dataset.battleOutcome = outcome;
+  button.dataset.personalBattle = personalBattle;
+  if (battle) button.dataset.battleTurn = battle.turn;
+  button.setAttribute("aria-label", `Битва ${personalBattle}. ${characterBattleOutcomes[outcome].label}`);
+  button.append(characterBattleIcon(outcome));
+
+  const entry = { button, battle, personalBattle, outcome };
+  let pressedWithTouch = false;
+  const show = () => showCharacterBattleTooltip(entry);
+  const hide = () => {
+    if (activeCharacterBattle?.button === button) hideCharacterBattleTooltip();
+  };
+  button.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") show();
+  });
+  button.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") hide();
+  });
+  button.addEventListener("pointerdown", (event) => {
+    pressedWithTouch = event.pointerType === "touch";
+  });
+  button.addEventListener("pointercancel", () => { pressedWithTouch = false; });
+  button.addEventListener("focus", () => {
+    if (!pressedWithTouch) show();
+  });
+  button.addEventListener("blur", hide);
+  button.addEventListener("click", (event) => {
+    const touched = pressedWithTouch || event.pointerType === "touch";
+    pressedWithTouch = false;
+    if (touched && activeCharacterBattle?.button === button) hide();
+    else show();
+  });
+  return button;
+}
+
+function addCharacterBattlesCell(row, character) {
+  const cell = document.createElement("td");
+  const buttons = document.createElement("div");
+  buttons.className = "character-battles";
+  for (let index = 0; index < 3; index += 1) {
+    buttons.append(createCharacterBattleButton(character, character.battleHistory?.[index], index + 1));
+  }
+  cell.append(buttons);
+  row.append(cell);
+}
+
+document.addEventListener("pointerdown", (event) => {
+  if (activeCharacterBattle && !activeCharacterBattle.button.contains(event.target) &&
+      !characterBattleTooltip.contains(event.target)) hideCharacterBattleTooltip();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && activeCharacterBattle) hideCharacterBattleTooltip();
+});
+function updateCharacterBattleTooltipPosition() {
+  if (!activeCharacterBattle) return;
+  const { button } = activeCharacterBattle;
+  const anchor = button.getBoundingClientRect();
+  const table = button.closest(".results-table-scroll").getBoundingClientRect();
+  const rowHeading = button.closest("tr").querySelector("th[scope=row]");
+  const visibleLeft = getComputedStyle(rowHeading).position === "sticky"
+    ? Math.max(table.left, rowHeading.getBoundingClientRect().right) : table.left;
+  if (anchor.right <= visibleLeft || anchor.left >= table.right ||
+      anchor.bottom <= 0 || anchor.top >= document.documentElement.clientHeight) {
+    hideCharacterBattleTooltip();
+  } else {
+    positionCharacterBattleTooltip();
+  }
+}
+document.addEventListener("scroll", updateCharacterBattleTooltipPosition, true);
+window.addEventListener("resize", updateCharacterBattleTooltipPosition);
+
 function playerName({ playerId, playerName }) {
   return playerId ? playerName || "Имя игрока не указано" : "Не назначен";
 }
@@ -215,7 +376,8 @@ function renderCharacterResults() {
     addTableCell(row, character.name, true);
     addTableCell(row, playerName(character));
     addTableCell(row, statusNames[character.status]);
-    for (const field of ["battles", "victories", "points", "bonusPoints", "totalPoints"]) {
+    addCharacterBattlesCell(row, character);
+    for (const field of ["points", "bonusPoints", "totalPoints"]) {
       addTableCell(row, character[field]);
     }
     characterTable.append(row);
@@ -237,6 +399,7 @@ function renderCharacterResults() {
 }
 
 renderCharacterResults();
+renderCharacterBattleLegend();
 
 function participantLabel(character) {
   if (character.name) return character.name;
@@ -504,6 +667,7 @@ function selectLanguage(language) {
   }
   updateHoldings(language);
   hideTooltip();
+  if (activeCharacterBattle) showCharacterBattleTooltip(activeCharacterBattle);
 }
 
 function selectSnapshot(nextSnapshot) {
@@ -561,6 +725,7 @@ function resolveRoute() {
 }
 
 function showScreen() {
+  hideCharacterBattleTooltip();
   const route = resolveRoute();
   const isHistory = route.section === "history";
   const { mode } = route;
